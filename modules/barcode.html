@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Barcode Scanner</title>
+  <script src="https://unpkg.com/html5-qrcode"></script>
+</head>
+<body>
+  <h2>📷 Scan Product Barcode</h2>
+  <div id="reader" style="width:300px;"></div>
+  <div id="result"></div>
+
+  <script>
+    function onScanSuccess(decodedText) {
+      document.getElementById("result").innerText = "✅ Scanned: " + decodedText;
+      // You can add lookup logic here
+    }
+
+    new Html5Qrcode("reader").start(
+      { facingMode: "environment" },
+      { fps: 10, qrbox: 250 },
+      onScanSuccess
+    );
+  </script>
+</body>
+</html>

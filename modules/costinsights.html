@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Cost Insights</title>
+</head>
+<body>
+  <h2>💰 Product Lookup</h2>
+  <input type="text" id="query" placeholder="Enter product name">
+  <button onclick="search()">Search</button>
+  <div id="results"></div>
+
+  <script>
+    function search() {
+      const q = document.getElementById("query").value.toLowerCase();
+      const results = document.getElementById("results");
+      results.innerHTML = "";
+
+      // Mocked product data
+      const products = {
+        "maize meal": { price: "R29.99", store: "Pick n Pay", nutrition: "High energy, fortified" },
+        "chicken meal": { price: "R39.99", store: "SPAR", nutrition: "Lean protein, low sodium" }
+      };
+
+      if (products[q]) {
+        const p = products[q];
+        results.innerHTML = `<strong>${q}</strong><br>Store: ${p.store}<br>Price: ${p.price}<br>Nutrition: ${p.nutrition}`;
+      } else {
+        results.innerHTML = "❌ Product not found.";
+      }
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Retail Lookup</title>
+</head>
+<body>
+  <h2>🏪 Compliant Retailers</h2>
+  <ul id="retail-list"></ul>
+
+  <script>
+    fetch("../assets/retailers.json")
+      .then(res => res.json())
+      .then(data => {
+        const ul = document.getElementById("retail-list");
+        data.compliant_retailers.forEach(retailer => {
+          const li = document.createElement("li");
+          li.innerHTML = `<strong>${retailer.name}</strong><br>
+            Regions: ${retailer.regions.join(", ")}<br>
+            Certifications: ${retailer.certifications.join(", ")}<br>
+            Notes: ${retailer.notes}`;
+          ul.appendChild(li);
+        });
+      });
+  </script>
+</body>
+</html>

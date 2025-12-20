@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Vacancy Check</title>
+</head>
+<body>
+  <h2>💼 Check Job Legitimacy</h2>
+  <input type="text" id="joburl" placeholder="Paste job URL or description">
+  <button onclick="checkJob()">Check</button>
+  <div id="jobresult"></div>
+
+  <script>
+    let trusted = [], redFlags = [];
+
+    fetch("../assets/jobcheck.json")
+      .then(res => res.json())
+      .then(data => {
+        trusted = data.trusted_domains;
+        redFlags = data.red_flags;
+      });
+
+    function checkJob() {
+      const input = document.getElementById("joburl").value.toLowerCase();
+      const result = document.getElementById("jobresult");
+      let score = 0;
+
+      trusted.forEach(domain => { if (input.includes(domain)) score += 2; });
+      redFlags.forEach(flag => { if (input.includes(flag)) score -= 2; });
+
+      if (score > 0) result.innerHTML = "✅ Likely Legitimate";
+      else if (score < 0) result.innerHTML = "⚠️ Potential Scam";
+      else result.innerHTML = "❓ Inconclusive";
+    }
+  </script>
+</body>
+</html>

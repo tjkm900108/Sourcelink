@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Healthy Food Finder</title>
+</head>
+<body>
+  <h2>🥗 Store Specials & Rewards</h2>
+  <ul id="store-list"></ul>
+
+  <script>
+    fetch("../assets/specials.json")
+      .then(res => res.json())
+      .then(data => {
+        const ul = document.getElementById("store-list");
+        data.stores.forEach(store => {
+          const li = document.createElement("li");
+          li.innerHTML = `<strong>${store.name}</strong><br>
+            Specials: ${store.specials.join(", ")}<br>
+            Rewards: ${store.rewards.join(", ")}<br>
+            Competitions: ${store.competitions.join(", ")}`;
+          ul.appendChild(li);
+        });
+      });
+  </script>
+</body>
+</html>
